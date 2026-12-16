@@ -6,7 +6,8 @@ function pref(key, value) {
   } catch {}
 }
 const page = Number(document.body.dataset.page),
-  root = page ? "../" : "";
+  isArchive = page >= 1 && page <= 3,
+  root = isArchive ? "../" : "";
 const t = (es, en) =>
   `<span lang="es">${es}</span><span lang="en">${en}</span>`;
 const title = [
@@ -26,14 +27,34 @@ const links = [
   "un_objeto/seguimiento1.html",
 ];
 const nav = [
-  ["investigacion", "Estudio", "Study"],
+  ["investigacion", "Inicio", "Home"],
   ["metodologia", "Metodología", "Methods"],
   ["algoritmos", "Algoritmos", "Algorithms"],
   ["resultados", "Resultados", "Results"],
   ["evidencias", "Evidencias", "Evidence"],
   ["autores", "Autores", "Authors"],
 ];
-const jump = (id) => (page ? "../index.html" : "") + "#" + id;
+const routes = nav.slice(1);
+links.push(...routes.map(([id]) => id + ".html"));
+pages.push(...routes.map(([, es, en]) => [es, en]));
+const current = isArchive ? 4 : page ? page - 3 : 0;
+const jump = (id) =>
+  root + (id === "investigacion" ? "index.html" : id + ".html");
+function redirectLegacy() {
+  if (page !== 0) return;
+  const id = location.hash.slice(1);
+  const dest =
+    id === "validacion"
+      ? "resultados"
+      : id === "tecnologias"
+        ? "metodologia"
+        : id;
+  if (routes.some(([key]) => key === dest))
+    location.replace(jump(dest) + location.hash);
+}
+redirectLegacy();
+window.addEventListener("hashchange", redirectLegacy);
+
 const figure = (path, es, en, hero = false) =>
   `<figure><button class="zoom" data-es="${es}" data-en="${en}"><img src="${root + (path === "assets/fig/es.svg" && pref("lang") === "en" ? "assets/fig/en.svg" : path)}" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}><b aria-hidden="true">+</b></button><figcaption>${t(es, en)}</figcaption></figure>`;
 const step = (i, name, desc) =>
@@ -257,8 +278,8 @@ const authors = [
 ];
 
 const section = (id, n, es, en, content) =>
-  `<section id="${id}"><small>UNAH　/　${n}</small><h2>${t(es, en)}</h2>${content}</section>`;
-const intro = `<div class="hero" id="inicio"><div><small>UNAH　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>Ruth Moreno · Henry Ocampo · Iván Henríquez</p><a class="cta" href="#resultados">${t("Explorar resultados", "Explore results")} ↓</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
+  `<section id="${id}"><small>UNAH　/　${n}</small>${id === nav[current][0] && page && !isArchive ? `<h1>${t(es, en)}</h1>` : `<h2>${t(es, en)}</h2>`}${content}</section>`;
+const intro = `<div class="hero" id="inicio"><div><small>UNAH　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>Ruth Moreno · Henry Ocampo · Iván Henríquez</p><a class="cta" href="resultados.html">${t("Explorar resultados", "Explore results")} →</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
 <div class="stats">${[
   ["600", "Imágenes", "Images"],
   ["3,843", "Instancias etiquetadas", "Labelled instances"],
@@ -304,7 +325,7 @@ const results = section(
   "04",
   "Resultados experimentales",
   "Experimental results",
-  `<div class="duo">${figure("assets/fig/pr.png", "Precisión y exhaustividad por clase · mAP@0.5 de 0.933", "Precision and recall by class · mAP@0.5 of 0.933")}${figure("assets/fig/f1.png","F1 frente a confianza · 0.92 para todas las clases con confianza 0.430","F1 versus confidence · 0.92 across all classes at 0.430 confidence")}${figure("assets/fig/confusion.png","Matriz de confusión normalizada · filas de clase predicha y columnas de clase real","Normalised confusion matrix · predicted classes in rows and true classes in columns")}${figure("assets/fig/tracks.png", "Seis trayectorias · posición horizontal y vertical en píxeles", "Six trajectories · horizontal and vertical position in pixels")}</div>
+  `<div class="duo">${figure("assets/fig/pr.png", "Precisión y exhaustividad por clase · mAP@0.5 de 0.933", "Precision and recall by class · mAP@0.5 of 0.933")}${figure("assets/fig/f1.png", "F1 frente a confianza · 0.92 para todas las clases con confianza 0.430", "F1 versus confidence · 0.92 across all classes at 0.430 confidence")}${figure("assets/fig/confusion.png", "Matriz de confusión normalizada · filas de clase predicha y columnas de clase real", "Normalised confusion matrix · predicted classes in rows and true classes in columns")}${figure("assets/fig/tracks.png", "Seis trayectorias · posición horizontal y vertical en píxeles", "Six trajectories · horizontal and vertical position in pixels")}</div>
 <h3 id="validacion">${t("Calibración del vehículo ID 2", "Calibration for vehicle ID 2")}</h3>
 <p class="lead">${t("Solo el ID 2 contó con una referencia aproximada de 35.00 km/h. La calibración acercó dos procedimientos a esa referencia y alejó el de distancia acumulada.", "Only ID 2 had an approximate reference of 35.00 km/h. Calibration brought two procedures closer to that reference and moved accumulated distance further away.")}</p>
 ${[0, 3]
@@ -417,14 +438,27 @@ function archive() {
             const src = root + "resultados/videos/" + file + ".mp4";
             return `<article><video controls playsinline preload="metadata" data-es="${a}" data-en="${b}" src="${src}"></video><h2>${t(a, b)}</h2><p>${t(c, d)}</p><a href="${src}" download>${t("Descargar", "Download")} MP4 ↓</a></article>`;
           });
-  return `<section><small><a href="../index.html#evidencias">← ${t("Archivo experimental", "Experimental archive")}</a></small><h1>${t(...pages[page])}</h1><p>${t("Material original del proyecto. Las secuencias ilustran el procedimiento y pueden corresponder a ensayos distintos de la validación del ID 2.", "Original project materials. Sequences illustrate the procedure and may come from trials distinct from ID 2 validation.")}</p><div class="${page === 3 ? "" : "duo"}">${items.join("")}</div><p><a href="${root + links[(page % 3) + 1]}">${t(...pages[(page % 3) + 1])} →</a></p></section>`;
+  return `<section><small><a href="../evidencias.html">← ${t("Archivo experimental", "Experimental archive")}</a></small><h1>${t(...pages[page])}</h1><p>${t("Material original del proyecto. Las secuencias ilustran el procedimiento y pueden corresponder a ensayos distintos de la validación del ID 2.", "Original project materials. Sequences illustrate the procedure and may come from trials distinct from ID 2 validation.")}</p><div class="${page === 3 ? "" : "duo"}">${items.join("")}</div><p><a href="${root + links[(page % 3) + 1]}">${t(...pages[(page % 3) + 1])} →</a></p></section>`;
 }
+const sections = [
+  intro + study,
+  methodology + tech,
+  procedures,
+  results,
+  evidence,
+  team,
+];
+const pagerLink = (index, back) => {
+  const [id, es, en] = nav[index];
+  return `<a href="${jump(id)}">${back ? "← " : ""}${t(es, en)}${back ? "" : " →"}</a>`;
+};
+const pager = `<div class="pager">${current ? pagerLink(current - 1, true) : ""}${pagerLink((current + 1) % nav.length, false)}</div>`;
 const layout = `<a class="skip" href="#contenido">${t("Saltar al contenido", "Skip to content")}</a>
 <header><div class="bar"><a class="brand" href="${root}index.html"><i>v.</i> ${t("Visión vehicular", "Vehicle vision")}</a>
-<nav id="navigation">${nav.map(([id, a, b]) => `<a href="${jump(id)}">${t(a, b)}</a>`).join("")}</nav>
+<nav id="navigation">${nav.map(([id, a, b]) => `<a href="${jump(id)}" ${id === nav[current][0] ? (isArchive ? 'aria-current="location"' : 'aria-current="page"') : ""}>${t(a, b)}</a>`).join("")}</nav>
 <div class="switch"><button id="es" lang="es">ES</button> / <button id="en" lang="en">EN</button></div>
 <button id="theme" data-es="Modo oscuro" data-en="Dark mode"></button>
 <button id="menu" aria-expanded="false" aria-controls="navigation" data-es="Menú" data-en="Menu">☰</button></div></header>
-<main id="contenido">${page ? archive() : intro + study + methodology + procedures + results + evidence + tech + team}</main>
+<main id="contenido">${isArchive ? archive() : sections[current] + pager}</main>
 <footer><div>UNAH · Tegucigalpa, Honduras <a href="#contenido">${t("Volver arriba", "Back to top")} ↑</a></div></footer>
 <dialog data-es="Figura ampliada" data-en="Enlarged figure"><form method="dialog"><a target="_blank" rel="noopener" id="full">${t("Tamaño original", "Full size")} ↗</a><button autofocus>${t("Cerrar", "Close")} ×</button></form><div><img alt=""></div></dialog>`;

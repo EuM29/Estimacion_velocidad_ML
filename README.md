@@ -4,9 +4,10 @@ Sitio bilingüe de apoyo al manuscrito en preparación sobre estimación de velo
 
 ## Estructura
 
-- `index.html` presenta el estudio, el resumen gráfico, la metodología, siete algoritmos, los resultados, las evidencias y la información académica.
+- `index.html` presenta el estudio, el resumen gráfico y los datos.
+- El menú abre documentos independientes en la raíz. `metodologia.html` incluye herramientas, `algoritmos.html` reúne siete procedimientos, `resultados.html` muestra los análisis, `evidencias.html` enlaza el archivo experimental y `autores.html` contiene el equipo, la disponibilidad y las referencias. Los antiguos fragmentos del inicio redirigen a las páginas correspondientes.
 - `preprocesado/imagenes.html`, `resultados/videos_finales.html` y `un_objeto/seguimiento1.html` conservan las rutas del archivo experimental. No cambiar la capitalización de los recursos.
-- `assets/content.js` reúne las traducciones por pares ES/EN, los datos comunes y las plantillas. Cada entrada HTML define su índice en `data-page` según el orden de `links`. Las páginas secundarias usan un nivel de subdirectorio.
+- `assets/content.js` reúne las traducciones por pares ES/EN, los datos comunes y las plantillas. Cada entrada HTML define su índice en `data-page` según el orden de `links`. Solo las tres galerías usan un nivel de subdirectorio.
 - `assets/site.js` controla el menú, el diálogo de ampliación, el idioma y el tema. Usa las claves locales `unah-lang` y `unah-theme`. Al inicio usa español y el tema del sistema. Sin almacenamiento disponible los controles siguen operativos en la página.
 - `assets/site.css` contiene los colores por tema, las reglas de idioma y los cortes adaptativos.
 - `assets/fig/` contiene los resúmenes ES/EN, las curvas de precisión-exhaustividad y F1, la matriz de confusión y las trayectorias. Las figuras originales conservan sus etiquetas y colores. Marcas en `assets/brands/` procedentes de Simple Icons y del repositorio de LabelImg. YOLOv5 se identifica con la marca Ultralytics. Las marcas pertenecen a sus titulares.
