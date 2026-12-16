@@ -1,98 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Investigación de la UNAH sobre estimación de velocidad vehicular mediante visión computacional, YOLOv5 y transformaciones de perspectiva.">
-<title>Seguimiento individual · Visión vehicular | UNAH</title>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer>
-</script>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topline">
-<div class="wrap">
-<span>Universidad Nacional Autónoma de Honduras</span>
-<span>Matemática · Visión computacional</span>
-</div>
-</div>
-<header class="header">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Visión vehicular, inicio">
-<span class="brand-mark" aria-hidden="true">v.</span>
-<span>
-<b>Visión vehicular</b>
-<small>Proyecto de investigación</small>
-</span>
-</a>
-<button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation">☰</button>
-<nav id="navigation" aria-label="Navegación principal">
-<a href="../index.html">Investigación</a>
-<a href="../index.html#metodologia">Metodología</a>
-<a href="../preprocesado/imagenes.html">Imágenes</a>
-<a href="../resultados/videos_finales.html">Videos</a>
-<a href="../index.html#autores">Autores</a>
-</nav>
-</div>
-</header>
-<main id="contenido">
-<div class="page-hero">
-<div class="wrap">
-<div class="breadcrumb">
-<a href="../index.html">Investigación</a> / Una identidad.<br>Una trayectoria.</div>
-<span class="eyebrow">03 / Evidencia del estudio</span>
-<h1>Una identidad.<br>Una trayectoria.</h1>
-<p>Seguimiento de un único vehículo a lo largo de una secuencia y estimación de su velocidad mediante una transformación entre el plano de la imagen y el plano real.</p>
-</div>
-</div>
-<section class="section">
-<div class="wrap">
-<figure class="experiment-video">
-<video controls playsinline preload="metadata" aria-label="Experimento de seguimiento y estimación de velocidad de un vehículo">
-<source src="../resultados/videos/velocidad_uno.mp4" type="video/mp4">Tu navegador no admite video. <a href="../resultados/videos/velocidad_uno.mp4">Descargar MP4</a>.</video>
-<figcaption>EXPERIMENTO 01 — Seguimiento individual y estimación de velocidad.</figcaption>
-</figure>
-<div class="stats">
-<div class="stat">
-<span class="meta-label">Frecuencia</span>
-<strong>20 FPS</strong>
-<p>Fotogramas por segundo</p>
-</div>
-<div class="stat">
-<span class="meta-label">Seguimiento</span>
-<strong>IoU</strong>
-<p>Intersección sobre unión</p>
-</div>
-<div class="stat">
-<span class="meta-label">Objetos</span>
-<strong>01</strong>
-<p>Vehículo en seguimiento</p>
-</div>
-</div>
-<div class="abstract">
-<h2>Continuidad entre<br>fotogramas.</h2>
-<div>
-<p>El algoritmo asocia las detecciones del vehículo para mantener su identificador durante la secuencia. La transformación proyectiva permite relacionar las posiciones observadas con distancias sobre la carretera.</p>
-<p>El desplazamiento y el tiempo entre observaciones permiten calcular la velocidad estimada. El video muestra la aplicación del procedimiento sobre un objeto seleccionado.</p>
-</div>
-</div>
-<div class="next">
-<a href="../resultados/videos_finales.html">← Volver a los videos</a>
-<a href="../index.html#metodologia">Consultar la metodología ↗</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="footer">
-<div class="wrap">
-<div>
-<b>Visión vehicular · UNAH</b>
-<p>Escuela de Matemática y Ciencias de la Computación<br>Tegucigalpa, Honduras</p>
-</div>
-<p>Ruth Moreno · Henry Ocampo · Iván Henríquez<br>Investigación en visión computacional y aprendizaje profundo</p>
-<a href="../index.html#investigacion">Acerca del estudio ↗</a>
-</div>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="UNAH · Estimación de velocidad vehicular por visión computacional en Tegucigalpa"
+    />
+    <title>Visión vehicular · UNAH</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script defer src="../assets/content.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body data-page="3">
+    <noscript
+      >Activa JavaScript para consultar el estudio. Enable JavaScript to explore
+      this study.</noscript
+    >
+  </body>
 </html>

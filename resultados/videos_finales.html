@@ -1,123 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Investigación de la UNAH sobre estimación de velocidad vehicular mediante visión computacional, YOLOv5 y transformaciones de perspectiva.">
-<title>Resultados en video · Visión vehicular | UNAH</title>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer>
-</script>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topline">
-<div class="wrap">
-<span>Universidad Nacional Autónoma de Honduras</span>
-<span>Matemática · Visión computacional</span>
-</div>
-</div>
-<header class="header">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Visión vehicular, inicio">
-<span class="brand-mark" aria-hidden="true">v.</span>
-<span>
-<b>Visión vehicular</b>
-<small>Proyecto de investigación</small>
-</span>
-</a>
-<button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation">☰</button>
-<nav id="navigation" aria-label="Navegación principal">
-<a href="../index.html">Investigación</a>
-<a href="../index.html#metodologia">Metodología</a>
-<a href="../preprocesado/imagenes.html">Imágenes</a>
-<a href="../resultados/videos_finales.html" class="active" aria-current="page">Videos</a>
-<a href="../index.html#autores">Autores</a>
-</nav>
-</div>
-</header>
-<main id="contenido">
-<div class="page-hero">
-<div class="wrap">
-<div class="breadcrumb">
-<a href="../index.html">Investigación</a> / El movimiento, cuadro a cuadro.</div>
-<span class="eyebrow">02 / Evidencia del estudio</span>
-<h1>El movimiento, cuadro a cuadro.</h1>
-<p>Secuencias originales y procesadas para observar la detección, el seguimiento y la estimación de velocidad vehicular.</p>
-</div>
-</div>
-<section class="section">
-<div class="wrap">
-<div class="video-list">
-<article class="video-article">
-<video controls playsinline preload="metadata" aria-label="Video original">
-<source src="videos/prueba-1.mp4" type="video/mp4">Tu navegador no admite video. <a href="videos/prueba-1.mp4">Descargar MP4</a>.</video>
-<div>
-<span class="eyebrow">Video 01 / Secuencia inicial</span>
-<h2>Video original</h2>
-<p>Grabación utilizada como entrada del sistema, antes de aplicar detección, seguimiento y transformación de coordenadas.</p>
-<div class="keywords">
-<span>Entrada original</span>
-<span>Sin procesamiento</span>
-</div>
-</div>
-</article>
-<article class="video-article">
-<video controls playsinline preload="metadata" aria-label="Detección y seguimiento">
-<source src="videos/Exp_1_corre.mp4" type="video/mp4">Tu navegador no admite video. <a href="videos/Exp_1_corre.mp4">Descargar MP4</a>.</video>
-<div>
-<span class="eyebrow">Video 02 / Prueba experimental</span>
-<h2>Detección y seguimiento</h2>
-<p>Cajas delimitadoras, clases detectadas e identificadores asignados a los vehículos a lo largo de la secuencia.</p>
-<div class="keywords">
-<span>Detección CNN</span>
-<span>Identificadores</span>
-<span>Seguimiento</span>
-</div>
-</div>
-</article>
-<article class="video-article">
-<video controls playsinline preload="metadata" aria-label="Estimación de velocidad">
-<source src="videos/Exp_3_30fps.mp4" type="video/mp4">Tu navegador no admite video. <a href="videos/Exp_3_30fps.mp4">Descargar MP4</a>.</video>
-<div> 
-<span class="eyebrow">Video 03 / Escenario controlado</span>
-<h2>Estimación de rapidez vehicular</h2>
-<p>
-    En este video se aísla el vehículo seleccionado para el experimento
-    en un escenario controlado, con el propósito de analizar su trayectoria
-    y estimar su rapidez. Dado que se dispone de una rapidez de referencia,
-    es posible calcular el error absoluto entre el valor estimado por el
-    modelo y el valor de referencia, permitiendo evaluar la precisión
-    del método propuesto.
-</p>
-<div class="keywords">
-    <span>Escenario controlado</span>
-    <span>Estimación de rapidez</span>
-    <span>Error absoluto</span>
-</div> 
-<span>Velocidad</span>
-<span>Coordenadas reales</span>
-</div>
-</div>
-</article>
-</div>
-<p class="note">Utiliza los controles de cada video para reproducir, pausar o ampliar la secuencia. Los videos conservan su contenido original.</p>
-<div class="next">
-<a href="../preprocesado/imagenes.html">← Explorar el preprocesamiento</a>
-<a href="../un_objeto/seguimiento1.html">Ver seguimiento individual ↗</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="footer">
-<div class="wrap">
-<div>
-<b>Visión vehicular · UNAH</b>
-<p>Escuela de Matemática y Ciencias de la Computación<br>Tegucigalpa, Honduras</p>
-</div>
-<p>Ruth Moreno · Henry Ocampo · Iván Henríquez<br>Investigación en visión computacional y aprendizaje profundo</p>
-<a href="../index.html#investigacion">Acerca del estudio ↗</a>
-</div>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="UNAH · Estimación de velocidad vehicular por visión computacional en Tegucigalpa"
+    />
+    <title>Visión vehicular · UNAH</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script defer src="../assets/content.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body data-page="2">
+    <noscript
+      >Activa JavaScript para consultar el estudio. Enable JavaScript to explore
+      this study.</noscript
+    >
+  </body>
 </html>

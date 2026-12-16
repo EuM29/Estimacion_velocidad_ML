@@ -1,111 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Investigación de la UNAH sobre estimación de velocidad vehicular mediante visión computacional, YOLOv5 y transformaciones de perspectiva.">
-<title>Preprocesamiento · Visión vehicular | UNAH</title>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer>
-</script>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topline">
-<div class="wrap">
-<span>Universidad Nacional Autónoma de Honduras</span>
-<span>Matemática · Visión computacional</span>
-</div>
-</div>
-<header class="header">
-<div class="wrap nav">
-<a class="brand" href="../index.html" aria-label="Visión vehicular, inicio">
-<span class="brand-mark" aria-hidden="true">v.</span>
-<span>
-<b>Visión vehicular</b>
-<small>Proyecto de investigación</small>
-</span>
-</a>
-<button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation">☰</button>
-<nav id="navigation" aria-label="Navegación principal">
-<a href="../index.html">Investigación</a>
-<a href="../index.html#metodologia">Metodología</a>
-<a href="../preprocesado/imagenes.html" class="active" aria-current="page">Imágenes</a>
-<a href="../resultados/videos_finales.html">Videos</a>
-<a href="../index.html#autores">Autores</a>
-</nav>
-</div>
-</header>
-<main id="contenido">
-<div class="page-hero">
-<div class="wrap">
-<div class="breadcrumb">
-<a href="../index.html">Investigación</a> / Preprocesamiento de imágenes</div>
-<span class="eyebrow">01 / Evidencia del estudio</span>
-<h1>Preprocesamiento de imágenes</h1>
-<p>De la imagen original a la región de interés: una secuencia visual de la preparación de los datos utilizados en la investigación.</p>
-</div>
-</div>
-<section class="section">
-<div class="wrap">
-<div class="gallery">
-<figure>
-<img src="imagenes/frame_00159_origi.png" alt="Fotograma original" loading="lazy">
-<figcaption>
-<span class="count">Etapa 01</span>
-<h2>Fotograma original</h2>
-<p>Imagen extraída del video de entrada, antes de aplicar las operaciones de preprocesamiento.</p>
-</figcaption>
-</figure>
-<figure>
-<img src="imagenes/filtro.png" alt="Filtro gaussiano" loading="lazy">
-<figcaption>
-<span class="count">Etapa 02</span>
-<h2>Filtro gaussiano</h2>
-<p>Suavizado de la imagen para reducir las variaciones producidas por el ruido.</p>
-</figcaption>
-</figure>
-<figure>
-<img src="imagenes/ruido.png" alt="Eliminación de ruido" loading="lazy">
-<figcaption>
-<span class="count">Etapa 03</span>
-<h2>Eliminación de ruido</h2>
-<p>Resultado intermedio de la segmentación para mejorar la calidad de la máscara.</p>
-</figcaption>
-</figure>
-<figure>
-<img src="imagenes/MASCARA_final.png" alt="Máscara de la región de interés" loading="lazy">
-<figcaption>
-<span class="count">Etapa 04</span>
-<h2>Máscara de la región de interés</h2>
-<p>Máscara binaria final utilizada para aislar la región de interés del video.</p>
-</figcaption>
-</figure>
-<figure>
-<img src="imagenes/frame_00159.png" alt="Imagen segmentada" loading="lazy">
-<figcaption>
-<span class="count">Etapa 05</span>
-<h2>Imagen segmentada</h2>
-<p>Imagen preparada para la etapa de detección con la red neuronal convolucional.</p>
-</figcaption>
-</figure>
-</div>
-<div class="next">
-<a href="../index.html#metodologia">← Volver a la metodología</a>
-<a href="../resultados/videos_finales.html">Continuar con los videos ↗</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="footer">
-<div class="wrap">
-<div>
-<b>Visión vehicular · UNAH</b>
-<p>Escuela de Matemática y Ciencias de la Computación<br>Tegucigalpa, Honduras</p>
-</div>
-<p>Ruth Moreno · Henry Ocampo · Iván Henríquez<br>Investigación en visión computacional y aprendizaje profundo</p>
-<a href="../index.html#investigacion">Acerca del estudio ↗</a>
-</div>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="UNAH · Estimación de velocidad vehicular por visión computacional en Tegucigalpa"
+    />
+    <title>Visión vehicular · UNAH</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+    <script defer src="../assets/content.js"></script>
+    <script defer src="../assets/site.js"></script>
+  </head>
+  <body data-page="1">
+    <noscript
+      >Activa JavaScript para consultar el estudio. Enable JavaScript to explore
+      this study.</noscript
+    >
+  </body>
 </html>
