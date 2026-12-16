@@ -528,3 +528,49 @@ nav a[aria-current] {
 main > section:first-child {
   padding-top: clamp(30px, 4vw, 56px);
 }
+.snippet {
+  margin: 18px 0 24px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.snippet figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 12px 20px;
+  color: var(--ink);
+}
+.snippet figcaption > span {
+  color: var(--accent);
+}
+.snippet pre {
+  background: #102337;
+  color: #f4f8ff;
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  line-height: 1.75;
+  font-size: clamp(14px, 1.2vw, 16px);
+  tab-size: 4;
+}
+.snippet pre:focus-visible {
+  outline: 3px solid #79e8da;
+  outline-offset: -4px;
+}
+.snippet .kw {
+  color: #ffb4cc;
+}
+.snippet .num {
+  color: #ffd28b;
+}
+.snippet .fn {
+  color: #81e5d5;
+}
+.snippet p {
+  margin: 0;
+  padding: 14px 20px;
+}
