@@ -6,8 +6,8 @@ Sitio bilingüe de apoyo al manuscrito en preparación sobre estimación de velo
 
 - `index.html` presenta el estudio, el resumen gráfico y los datos.
 - El menú abre documentos independientes en la raíz. `metodologia.html` incluye herramientas, `algoritmos.html` reúne siete procedimientos, `resultados.html` muestra los análisis, `evidencias.html` enlaza el archivo experimental y `autores.html` contiene el equipo, la disponibilidad y las referencias. Los antiguos fragmentos del inicio redirigen a las páginas correspondientes.
-- `preprocesado/imagenes.html`, `resultados/videos_finales.html` y `un_objeto/seguimiento1.html` conservan las rutas del archivo experimental. No cambiar la capitalización de los recursos.
-- `assets/content.js` reúne las traducciones por pares ES/EN, los datos comunes y las plantillas. Cada entrada HTML define su índice en `data-page` según el orden de `links`. Solo las tres galerías usan un nivel de subdirectorio.
+- `preprocesado/imagenes.html` redirige a `preprocesamiento.html`. Las páginas `resultados/videos_finales.html` y `un_objeto/seguimiento1.html` conservan las rutas del archivo experimental. No cambiar la capitalización de los recursos.
+- `assets/content.js` reúne las traducciones por pares ES/EN, los datos comunes y las plantillas. Cada entrada HTML define su índice en `data-page` según el orden de `links`. Solo las dos galerías de video usan un nivel de subdirectorio.
 - `assets/examples.js` presenta siete fragmentos de Python autorizados como texto. Mantener la correspondencia entre algoritmos, números de línea y operaciones resaltadas en ambos idiomas. No incorporar archivos fuente completos.
 - `assets/site.js` controla el menú, el diálogo de ampliación, el idioma y el tema. Usa las claves locales `unah-lang` y `unah-theme`. Al inicio usa español y el tema del sistema. Sin almacenamiento disponible los controles siguen operativos en la página.
 - `assets/site.css` contiene los colores por tema, las reglas de idioma y los cortes adaptativos.
@@ -31,6 +31,6 @@ Se preservan los archivos multimedia previos. Se añaden navegación bilingüe, 
 
 ## Recorrido de metodología
 
-Las siete tarjetas de metodologia.html enlazan a adquisicion.html, preprocesamiento.html, deteccion.html, seguimiento.html, homografia.html, rapidez.html y calibracion.html. La galería original sigue disponible en Evidencias.
+Las siete tarjetas de metodologia.html enlazan a adquisicion.html, preprocesamiento.html, deteccion.html, seguimiento.html, homografia.html, rapidez.html y calibracion.html. Evidencias reúne videos experimentales y seguimiento individual. El preprocesamiento se consulta en Metodología.
 
 Cada documento usa data-page="4" para mantener activa Metodología y data-stage para elegir la etapa. Conservar el mismo orden en stageRoutes, methods y las vistas de assets/stages.js. Las traducciones de detalle están emparejadas en ese módulo. Las cifras de calibración se leen de rows en content.js. Los diagramas representan conceptos y no son mediciones. Para añadir fotografías completas, agregar sus rutas y pies bilingües a la galería de adquisición.

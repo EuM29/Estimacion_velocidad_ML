@@ -23,7 +23,7 @@ const pages = [
 ];
 const links = [
   "index.html",
-  "preprocesado/imagenes.html",
+  "preprocesamiento.html",
   "resultados/videos_finales.html",
   "un_objeto/seguimiento1.html",
 ];
@@ -362,7 +362,7 @@ const evidence = section(
   "05",
   "Archivo experimental",
   "Experimental archive",
-  `<div class="grid three">${["preprocesado/imagenes/frame_00159_origi.png", "resultados/imagenes/frame_00129.png", "resultados/imagenes/det3.jpg"].map((src, i) => `<a class="tile" href="${links[i + 1]}"><img loading="lazy" alt="" src="${src}">${t(...pages[i + 1])} ↗</a>`).join("")}</div>`,
+  `<div class="duo">${["resultados/imagenes/frame_00129.png", "resultados/imagenes/det3.jpg"].map((src, i) => `<a class="tile" href="${links[i + 2]}"><img loading="lazy" alt="" src="${src}">${t(...pages[i + 2])} ↗</a>`).join("")}</div>`,
 );
 const tech = section(
   "tecnologias",
@@ -381,33 +381,6 @@ const team = section(
 <h3>${t("Referencias seleccionadas", "Selected references")}</h3><ul><li>He, Z., Zhao, K. &amp; Zeng, D. (2024). TLtrack: Combining Transformers and a Linear Model for Robust Multi-Object Tracking. AI, 5(3), 938–947.</li><li>Grents, A., Varkentin, V. &amp; Goryaev, N. (2020). Determining Vehicle Speed Based on Video Using Convolutional Neural Network. Transportation Research Procedia, 50, 192–200.</li><li>Ultralytics (2020). <a href="https://github.com/ultralytics/yolov5">YOLOv5</a>.</li><li>Bradski, G. (2000). The OpenCV Library. Dr. Dobb’s Journal of Software Tools.</li><li>Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. IEEE Transactions on Aerospace and Electronic Systems.</li><li>Hartley, R. &amp; Zisserman, A. (2004). Multiple View Geometry in Computer Vision. Cambridge University Press.</li></ul>`,
 );
 
-const gallery = [
-  [
-    "frame_00159_origi",
-    "Fotograma de entrada antes de aislar la carretera.",
-    "Input frame before road isolation.",
-  ],
-  [
-    "filtro",
-    "Filtro gaussiano para suavizar variaciones locales.",
-    "Gaussian filter smoothing local variation.",
-  ],
-  [
-    "ruido",
-    "Imagen tras la reducción de ruido.",
-    "Image after noise reduction.",
-  ],
-  [
-    "MASCARA_final",
-    "Máscara que delimita la región de interés.",
-    "Mask outlining the region of interest.",
-  ],
-  [
-    "frame_00159",
-    "Segmentación que excluye el entorno de la vía.",
-    "Segmentation excluding the surroundings of the road.",
-  ],
-];
 const videos = [
   [
     "prueba-1",
@@ -439,17 +412,12 @@ const videos = [
   ],
 ];
 function archive() {
-  const items =
-    page === 1
-      ? gallery.map(([file, a, b]) =>
-          figure("preprocesado/imagenes/" + file + ".png", a, b),
-        )
-      : videos
-          .slice(page === 2 ? 0 : 3, page === 2 ? 3 : 4)
-          .map(([file, a, b, c, d]) => {
-            const src = root + "resultados/videos/" + file + ".mp4";
-            return `<article><video controls playsinline preload="metadata" data-es="${a}" data-en="${b}" src="${src}"></video><h2>${t(a, b)}</h2><p>${t(c, d)}</p><a href="${src}" download>${t("Descargar", "Download")} MP4 ↓</a></article>`;
-          });
+  const items = videos
+    .slice(page === 2 ? 0 : 3, page === 2 ? 3 : 4)
+    .map(([file, a, b, c, d]) => {
+      const src = root + "resultados/videos/" + file + ".mp4";
+      return `<article><video controls playsinline preload="metadata" data-es="${a}" data-en="${b}" src="${src}"></video><h2>${t(a, b)}</h2><p>${t(c, d)}</p><a href="${src}" download>${t("Descargar", "Download")} MP4 ↓</a></article>`;
+    });
   return `<section><small><a href="../evidencias.html">← ${t("Archivo experimental", "Experimental archive")}</a></small><h1>${t(...pages[page])}</h1><p>${t("Material original del proyecto. Las secuencias ilustran el procedimiento y pueden corresponder a ensayos distintos de la validación del ID 2.", "Original project materials. Sequences illustrate the procedure and may come from trials distinct from ID 2 validation.")}</p><div class="${page === 3 ? "" : "duo"}">${items.join("")}</div><p><a href="${root + links[(page % 3) + 1]}">${t(...pages[(page % 3) + 1])} →</a></p></section>`;
 }
 const sections = [
