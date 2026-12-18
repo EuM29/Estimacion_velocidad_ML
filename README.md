@@ -28,3 +28,9 @@ Desde la raíz ejecutar `python3 -m http.server 8000 --bind 127.0.0.1` y abrir h
 ## Cambios de esta revisión
 
 Se preservan los archivos multimedia previos. Se añaden navegación bilingüe, dos temas, galerías ampliables, comparaciones del ID 2, metodología y recursos académicos. Los videos del archivo ilustran el proceso y no certifican las cifras de validación.
+
+## Recorrido de metodología
+
+Las siete tarjetas de metodologia.html enlazan a adquisicion.html, preprocesamiento.html, deteccion.html, seguimiento.html, homografia.html, rapidez.html y calibracion.html. La galería original sigue disponible en Evidencias.
+
+Cada documento usa data-page="4" para mantener activa Metodología y data-stage para elegir la etapa. Conservar el mismo orden en stageRoutes, methods y las vistas de assets/stages.js. Las traducciones de detalle están emparejadas en ese módulo. Las cifras de calibración se leen de rows en content.js. Los diagramas representan conceptos y no son mediciones. Para añadir fotografías completas, agregar sus rutas y pies bilingües a la galería de adquisición.

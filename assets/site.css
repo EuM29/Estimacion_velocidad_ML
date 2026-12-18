@@ -607,3 +607,186 @@ html[lang=en] .steps:before{content:"Highlight lines"}
 
 .author-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .author-grid { grid-template-columns: 1fr; } }
+
+.method-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.method-card {
+  grid-column: span 3;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.method-card:nth-child(n + 5) {
+  grid-column: span 4;
+}
+.method-card small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.method-card small span {
+  font-size: 23px;
+}
+.method-card h3 {
+  margin: 0.6em 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.method-card:hover,
+.method-card:focus-visible {
+  background: var(--pale);
+  border-color: var(--accent);
+}
+.detail {
+  max-width: 960px;
+  margin: auto;
+}
+.detail h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  margin-top: 36px;
+}
+.detail p {
+  max-width: 80ch;
+  font-size: 17px;
+}
+.explorer {
+  margin: 28px 0;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.choices button {
+  border-radius: 7px;
+  background: var(--pale);
+  font-weight: 600;
+  padding: 8px 14px;
+}
+.choices button[aria-pressed="true"] {
+  background: #174e86;
+  color: white;
+}
+.phase img {
+  max-height: 480px;
+  object-fit: contain;
+  background: #101c29;
+}
+.formula {
+  padding: 16px;
+  background: var(--pale);
+  font:
+    20px/1.7 Georgia,
+    serif;
+  border-left: 3px solid var(--accent);
+}
+.scheme {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 10px;
+  display: block;
+  max-height: 330px;
+}
+.scheme :is(rect, path, polyline) {
+  stroke: var(--blue);
+  stroke-width: 3;
+  fill: none;
+}
+.scheme text {
+  fill: var(--ink);
+  font: 22px Georgia;
+  text-anchor: middle;
+}
+.scheme circle {
+  fill: var(--blue);
+}
+.scheme .hot {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.scheme .prediction,
+.scheme polyline {
+  stroke-dasharray: 7 5;
+}
+.scheme .prediction,
+.scheme .active-path {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+.scheme .active-path {
+  stroke-dasharray: none;
+}
+.reading {
+  margin: 10px 0;
+  padding: 16px;
+}
+.reading strong {
+  color: var(--accent);
+  display: block;
+}
+.scale {
+  height: 12px;
+  position: relative;
+  background: var(--pale);
+  margin: 14px 0;
+}
+.scale div {
+  height: 100%;
+  background: var(--accent);
+}
+.scale:after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  background: var(--ink);
+  left: 70%;
+  outline: 1px solid var(--panel);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phase:not([hidden]) {
+    animation: revealStep 0.28s ease-out;
+  }
+  .method-card {
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  @keyframes revealStep {
+    from {
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .method-grid .method-card {
+    grid-column: auto;
+  }
+}
+@media (max-width: 660px) {
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+  .choices button {
+    font-size: 14px;
+    padding: 7px 9px;
+  }
+  .scheme text {
+    font-size: 26px;
+  }
+}

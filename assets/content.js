@@ -57,8 +57,18 @@ window.addEventListener("hashchange", redirectLegacy);
 
 const figure = (path, es, en, hero = false) =>
   `<figure><button class="zoom" data-es="${es}" data-en="${en}"><img src="${root + (path === "assets/fig/es.svg" && pref("lang") === "en" ? "assets/fig/en.svg" : path)}" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}><b aria-hidden="true">+</b></button><figcaption>${t(es, en)}</figcaption></figure>`;
+const stageRoutes = [
+  "adquisicion",
+  "preprocesamiento",
+  "deteccion",
+  "seguimiento",
+  "homografia",
+  "rapidez",
+  "calibracion",
+];
+const stageIndex = stageRoutes.indexOf(document.body.dataset.stage);
 const step = (i, name, desc) =>
-  `<article><small>0${i}</small><h3>${name}</h3><p>${desc}</p></article>`;
+  `<a class="method-card" href="${stageRoutes[i - 1]}.html"><small>0${i} <span aria-hidden="true">→</span></small><h3>${name}</h3><p>${desc}</p></a>`;
 const methods = [
   [
     "Adquisición",
@@ -312,7 +322,7 @@ const methodology = section(
   "02",
   "Metodología",
   "Methodology",
-  `<div class="grid">${methods.map(([a, b, c, d], i) => step(i + 1, t(a, b), t(c, d))).join("")}<a class="tile" href="${links[1]}">${t("Explorar la segmentación", "Explore segmentation")} ↗</a></div>`,
+  `<div class="method-grid">${methods.map(([a, b, c, d], i) => step(i + 1, t(a, b), t(c, d))).join("")}</div>`,
 );
 const procedures = section(
   "algoritmos",
@@ -454,12 +464,13 @@ const pagerLink = (index, back) => {
   return `<a href="${jump(id)}">${back ? "← " : ""}${t(es, en)}${back ? "" : " →"}</a>`;
 };
 const pager = `<div class="pager">${current ? pagerLink(current - 1, true) : ""}${pagerLink((current + 1) % nav.length, false)}</div>`;
+if (stageIndex >= 0) pages[page] = methods[stageIndex].slice(0, 2);
 const layout = `<a class="skip" href="#contenido">${t("Saltar al contenido", "Skip to content")}</a>
 <header><div class="bar"><a class="brand" href="${root}index.html"><i>v.</i> ${t("Visión vehicular", "Vehicle vision")}</a>
-<nav id="navigation">${nav.map(([id, a, b]) => `<a href="${jump(id)}" ${id === nav[current][0] ? (isArchive ? 'aria-current="location"' : 'aria-current="page"') : ""}>${t(a, b)}</a>`).join("")}</nav>
+<nav id="navigation">${nav.map(([id, a, b]) => `<a href="${jump(id)}" ${id === nav[current][0] ? (isArchive || stageIndex >= 0 ? 'aria-current="location"' : 'aria-current="page"') : ""}>${t(a, b)}</a>`).join("")}</nav>
 <div class="switch"><button id="es" lang="es">ES</button> / <button id="en" lang="en">EN</button></div>
 <button id="theme" data-es="Modo oscuro" data-en="Dark mode"></button>
 <button id="menu" aria-expanded="false" aria-controls="navigation" data-es="Menú" data-en="Menu">☰</button></div></header>
-<main id="contenido">${isArchive ? archive() : sections[current] + pager}</main>
+<main id="contenido">${stageIndex >= 0 ? stagePage(stageIndex) : isArchive ? archive() : sections[current] + pager}</main>
 <footer><div>UNAH · Tegucigalpa, Honduras <a href="#contenido">${t("Volver arriba", "Back to top")} ↑</a></div></footer>
 <dialog data-es="Figura ampliada" data-en="Enlarged figure"><form method="dialog"><a target="_blank" rel="noopener" id="full">${t("Tamaño original", "Full size")} ↗</a><button autofocus>${t("Cerrar", "Close")} ×</button></form><div><img alt=""></div></dialog>`;
