@@ -273,13 +273,14 @@ const rows = [
 ];
 const authors = [
   ["Ruth Moreno", "ruth.moreno@unah.hn", "0009-0002-8002-0572"],
+  ["María Mendoza", "mfmendozam@unah.hn"],
   ["Henry Ocampo", "henry.ocampo@unah.edu.hn", "0000-0002-0340-839X"],
-  ["Iván Henríquez", "ivan.henriquez@unah.edu.hn"],
+  ["Iván Henríquez", "ivan.henriquez@unah.edu.hn", "0009-0007-6901-6042"],
 ];
 
 const section = (id, n, es, en, content) =>
   `<section id="${id}"><small>UNAH　/　${n}</small>${id === nav[current][0] && page && !isArchive ? `<h1>${t(es, en)}</h1>` : `<h2>${t(es, en)}</h2>`}${content}</section>`;
-const intro = `<div class="hero" id="inicio"><div><small>UNAH　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>Ruth Moreno · Henry Ocampo · Iván Henríquez</p><a class="cta" href="resultados.html">${t("Explorar resultados", "Explore results")} →</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
+const intro = `<div class="hero" id="inicio"><div><small>UNAH　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>${authors.map(([name]) => name).join(" · ")}</p><a class="cta" href="resultados.html">${t("Explorar resultados", "Explore results")} →</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
 <div class="stats">${[
   ["600", "Imágenes", "Images"],
   ["3,843", "Instancias etiquetadas", "Labelled instances"],
@@ -364,7 +365,7 @@ const team = section(
   "07",
   "Equipo de investigación",
   "Research team",
-  `<p>Universidad Nacional Autónoma de Honduras · Escuela de Matemática y Ciencias de la Computación<br>Tegucigalpa, Honduras</p><div class="grid three">${authors.map(([name, email, id], i) => `<article><h3>${name}</h3>${i ? "" : t("Autora de correspondencia", "Corresponding author") + "<br>"}<a href="mailto:${email}">${email}</a>${id ? `<br><a href="https://orcid.org/${id}">ORCID ↗ ${id}</a>` : ""}</article>`).join("")}</div>
+  `<p>Universidad Nacional Autónoma de Honduras · ${t("Escuela de Matemática y Ciencias de la Computación", "School of Mathematics and Computer Science")}<br>Tegucigalpa, Honduras</p><div class="grid author-grid">${authors.map(([name, email, id], i) => `<article><h3>${name}</h3>${i ? "" : t("Autora de correspondencia", "Corresponding author") + "<br>"}<a href="mailto:${email}">${email}</a>${id ? `<br><a href="https://orcid.org/${id}">ORCID ↗ ${id}</a>` : ""}</article>`).join("")}</div>
 <h3>${t("Disponibilidad de materiales", "Materials availability")}</h3><p>${t("Este sitio complementa el manuscrito en preparación con documentación metodológica, pseudocódigos, resultados y evidencias visuales. El código completo y los pesos entrenados podrán facilitarse previa solicitud razonable a la autora de correspondencia. Los datos derivados pueden solicitarse a los autores.", "This site supplements the manuscript in preparation with methods, pseudocode, results and visual evidence. Full source code and trained weights may be available upon reasonable request to the corresponding author. Derived data may be requested from the authors.")}</p>
 <h3>${t("Referencias seleccionadas", "Selected references")}</h3><ul><li>He, Z., Zhao, K. &amp; Zeng, D. (2024). TLtrack: Combining Transformers and a Linear Model for Robust Multi-Object Tracking. AI, 5(3), 938–947.</li><li>Grents, A., Varkentin, V. &amp; Goryaev, N. (2020). Determining Vehicle Speed Based on Video Using Convolutional Neural Network. Transportation Research Procedia, 50, 192–200.</li><li>Ultralytics (2020). <a href="https://github.com/ultralytics/yolov5">YOLOv5</a>.</li><li>Bradski, G. (2000). The OpenCV Library. Dr. Dobb’s Journal of Software Tools.</li><li>Crouse, D. F. (2016). On implementing 2D rectangular assignment algorithms. IEEE Transactions on Aerospace and Electronic Systems.</li><li>Hartley, R. &amp; Zisserman, A. (2004). Multiple View Geometry in Computer Vision. Cambridge University Press.</li></ul>`,
 );

@@ -604,3 +604,6 @@ main > section:first-child {
 @media(min-width:761px) and (min-height:610px){.rail{position:sticky;top:96px}}
 .steps:before{content:"Resaltar líneas";width:100%;color:var(--muted);font-size:13px;padding:3px 5px}
 html[lang=en] .steps:before{content:"Highlight lines"}
+
+.author-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .author-grid { grid-template-columns: 1fr; } }
