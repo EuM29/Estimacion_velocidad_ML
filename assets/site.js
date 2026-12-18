@@ -32,7 +32,8 @@ function language(lang) {
     .pop();
   const before = anchor?.getBoundingClientRect().top;
   document.documentElement.lang = lang;
-  document.title = pages[page][Number(lang === "en")] + " · UNAH";
+  const locale = Number(lang === "en");
+  document.title = (page ? pages[page][locale] + " · " : "") + siteName[locale];
   $("meta[name=description]").content = document.title;
   for (const id of ["es", "en"])
     $("#" + id).setAttribute("aria-pressed", id === lang);

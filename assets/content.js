@@ -10,6 +10,7 @@ const page = Number(document.body.dataset.page),
   root = isArchive ? "../" : "";
 const t = (es, en) =>
   `<span lang="es">${es}</span><span lang="en">${en}</span>`;
+const siteName = ["Visión vehicular", "Vehicle vision"];
 const title = [
   "Estimación de la velocidad vehicular mediante técnicas de visión computacional y aprendizaje profundo",
   "Vehicle Speed Estimation Using Computer Vision and Deep Learning Techniques",
@@ -289,8 +290,8 @@ const authors = [
 ];
 
 const section = (id, n, es, en, content) =>
-  `<section id="${id}"><small>UNAH　/　${n}</small>${id === nav[current][0] && page && !isArchive ? `<h1>${t(es, en)}</h1>` : `<h2>${t(es, en)}</h2>`}${content}</section>`;
-const intro = `<div class="hero" id="inicio"><div><small>UNAH　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>${authors.map(([name]) => name).join(" · ")}</p><a class="cta" href="resultados.html">${t("Explorar resultados", "Explore results")} →</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
+  `<section id="${id}"><small>${t(...siteName)}　/　${n}</small>${id === nav[current][0] && page && !isArchive ? `<h1>${t(es, en)}</h1>` : `<h2>${t(es, en)}</h2>`}${content}</section>`;
+const intro = `<div class="hero" id="inicio"><div><small>${t(...siteName)}　/　${t("Visión computacional", "Computer vision")}</small><h1>${t(...title)}</h1><p>${authors.map(([name]) => name).join(" · ")}</p><a class="cta" href="resultados.html">${t("Explorar resultados", "Explore results")} →</a> <a class="more" href="#resumen">${t("Resumen gráfico", "Graphical abstract")} ↓</a></div>${figure("resultados/imagenes/det1.jpg", "Detección en la región de interés", "Detection within the region of interest", true)}</div>
 <div class="stats">${[
   ["600", "Imágenes", "Images"],
   ["3,843", "Instancias etiquetadas", "Labelled instances"],
@@ -466,11 +467,11 @@ const pagerLink = (index, back) => {
 const pager = `<div class="pager">${current ? pagerLink(current - 1, true) : ""}${pagerLink((current + 1) % nav.length, false)}</div>`;
 if (stageIndex >= 0) pages[page] = methods[stageIndex].slice(0, 2);
 const layout = `<a class="skip" href="#contenido">${t("Saltar al contenido", "Skip to content")}</a>
-<header><div class="bar"><a class="brand" href="${root}index.html"><i>v.</i> ${t("Visión vehicular", "Vehicle vision")}</a>
+<header><div class="bar"><a class="brand" href="${root}index.html"><i>v.</i> ${t(...siteName)}</a>
 <nav id="navigation">${nav.map(([id, a, b]) => `<a href="${jump(id)}" ${id === nav[current][0] ? (isArchive || stageIndex >= 0 ? 'aria-current="location"' : 'aria-current="page"') : ""}>${t(a, b)}</a>`).join("")}</nav>
 <div class="switch"><button id="es" lang="es">ES</button> / <button id="en" lang="en">EN</button></div>
 <button id="theme" data-es="Modo oscuro" data-en="Dark mode"></button>
 <button id="menu" aria-expanded="false" aria-controls="navigation" data-es="Menú" data-en="Menu">☰</button></div></header>
 <main id="contenido">${stageIndex >= 0 ? stagePage(stageIndex) : isArchive ? archive() : sections[current] + pager}</main>
-<footer><div>UNAH · Tegucigalpa, Honduras <a href="#contenido">${t("Volver arriba", "Back to top")} ↑</a></div></footer>
+<footer><div>${t(...siteName)} · Tegucigalpa, Honduras <a href="#contenido">${t("Volver arriba", "Back to top")} ↑</a></div></footer>
 <dialog data-es="Figura ampliada" data-en="Enlarged figure"><form method="dialog"><a target="_blank" rel="noopener" id="full">${t("Tamaño original", "Full size")} ↗</a><button autofocus>${t("Cerrar", "Close")} ×</button></form><div><img alt=""></div></dialog>`;
