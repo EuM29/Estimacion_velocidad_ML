@@ -283,7 +283,7 @@ const rows = [
 ];
 const authors = [
   ["Ruth Moreno", "ruth.moreno@unah.hn", "0009-0002-8002-0572"],
-  ["María Mendoza", "mfmendozam@unah.hn"],
+  ["María Mendoza", "mfmendozam@unah.hn", "0009-0004-6742-434X"],
   ["Henry Ocampo", "henry.ocampo@unah.edu.hn", "0000-0002-0340-839X"],
   ["Iván Henríquez", "ivan.henriquez@unah.edu.hn", "0009-0007-6901-6042"],
 ];
