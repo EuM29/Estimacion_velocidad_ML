@@ -7,7 +7,10 @@
   --line: #cedce6;
   --panel: white;
   --pale: #e7eff7;
-  --accent: #006c67;
+  --gold: #d39e2b;
+  --gold-light: #ffd365;
+  --accent: #805800;
+  --mark: #ad7700;
   --serif: "Libre Caslon Display", Georgia, serif;
   color-scheme: light;
   scroll-padding-top: 96px;
@@ -21,7 +24,8 @@
   --line: #344d63;
   --panel: #142638;
   --pale: #1b354d;
-  --accent: #73e2d4;
+  --accent: var(--gold-light);
+  --mark: var(--gold);
 }
 html[lang="es"] span[lang="en"],
 html[lang="en"] span[lang="es"] {
@@ -196,7 +200,8 @@ caption {
   color: white;
 }
 .cta:hover {
-  background: #00645d;
+  background: var(--gold);
+  color: #0d1927;
   color: white;
 }
 figure {
@@ -255,7 +260,7 @@ figcaption {
 .stats strong {
   display: block;
   font: 44px/1.25 var(--serif);
-  color: #9ae9df;
+  color: var(--gold-light);
 }
 section {
   padding: clamp(46px, 6vw, 86px) 0;
@@ -558,7 +563,7 @@ main > section:first-child {
   tab-size: 4;
 }
 .snippet pre:focus-visible {
-  outline: 3px solid #79e8da;
+  outline: 3px solid var(--gold-light);
   outline-offset: -4px;
 }
 .snippet .kw {
@@ -568,7 +573,7 @@ main > section:first-child {
   color: #ffd28b;
 }
 .snippet .fn {
-  color: #81e5d5;
+  color: var(--gold-light);
 }
 .snippet p {
   margin: 0;
@@ -580,23 +585,23 @@ main > section:first-child {
 .rail button{display:flex;gap:14px;text-align:left;align-items:center;min-height:58px;border:1px solid var(--line);background:var(--panel)}
 .rail b{color:var(--accent);font:14px monospace}
 .rail button[aria-pressed=true]{background:#174e86;color:white}
-.rail [aria-pressed=true] b{color:#abf2eb}
+.rail [aria-pressed=true] b{color:#ffe399}
 #inspector{background:var(--panel);padding:0 24px 20px;border:1px solid var(--line);border-radius:14px;min-width:0}
-.progress{height:4px;background:linear-gradient(90deg,var(--accent) var(--done),var(--line) var(--done))}
+.progress{height:4px;background:linear-gradient(90deg,var(--gold) var(--done),var(--line) var(--done))}
 .labhead,.editorTitle{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .labhead button{font-size:21px;color:var(--blue)}
 .labhead button:hover,.steps button:hover,.rail button:hover{box-shadow:inset 0 0 0 2px var(--accent)}
 #inspector h2{font-size:clamp(28px,3vw,42px);margin:4px 0}
 .modes,.steps{display:flex;gap:6px;flex-wrap:wrap}
 .modes{margin:16px 0}
-.modes button[aria-pressed=true],.steps button[aria-pressed=true]{color:var(--accent);background:var(--pale);box-shadow:inset 0 -3px var(--accent)}
+.modes button[aria-pressed=true],.steps button[aria-pressed=true]{color:var(--accent);background:var(--pale);box-shadow:inset 0 -3px var(--gold)}
 #inspector .snippet{margin:0}
 .editorTitle{margin:0;color:#c9dcf2;background:#1a334c;padding:12px 18px;font-size:14px}
-.editorTitle b{color:#94e9de}
+.editorTitle b{color:var(--gold-light)}
 .snippet pre{padding:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .line{display:inline-block;width:100%;position:relative;padding:0 12px 0 60px;vertical-align:top}
 .line:before{content:attr(data-number);position:absolute;left:0;width:44px;text-align:right;color:#9fb7cd;font-size:.88em}
-.line.lit{background:#164755;box-shadow:inset 3px 0 #71e9da}
+.line.lit{background:#44361f;box-shadow:inset 3px 0 var(--gold-light)}
 .comment{color:#aec2d7}
 .steps{padding:8px}
 .steps button{border:1px solid var(--line);font-size:14px}
@@ -688,7 +693,7 @@ html[lang=en] .steps:before{content:"Highlight lines"}
   font:
     20px/1.7 Georgia,
     serif;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--gold);
 }
 .scheme {
   width: 100%;
@@ -711,7 +716,7 @@ html[lang=en] .steps:before{content:"Highlight lines"}
   fill: var(--blue);
 }
 .scheme .hot {
-  fill: var(--accent);
+  fill: var(--mark);
   stroke: var(--paper);
   stroke-width: 2;
 }
@@ -721,7 +726,7 @@ html[lang=en] .steps:before{content:"Highlight lines"}
 }
 .scheme .prediction,
 .scheme .active-path {
-  stroke: var(--accent);
+  stroke: var(--mark);
   stroke-width: 5;
 }
 .scheme .active-path {
@@ -743,7 +748,7 @@ html[lang=en] .steps:before{content:"Highlight lines"}
 }
 .scale div {
   height: 100%;
-  background: var(--accent);
+  background: var(--mark);
 }
 .scale:after {
   content: "";
@@ -761,7 +766,6 @@ html[lang=en] .steps:before{content:"Highlight lines"}
   }
   .method-card {
     transition:
-      background 0.2s,
       border-color 0.2s;
   }
   @keyframes revealStep {
@@ -789,4 +793,12 @@ html[lang=en] .steps:before{content:"Highlight lines"}
   .scheme text {
     font-size: 26px;
   }
+}
+
+nav a[aria-current], .switch [aria-pressed=true] {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+}
+.method-card:hover, .method-card:focus-visible, .tile:hover {
+  border-color: var(--gold);
 }
